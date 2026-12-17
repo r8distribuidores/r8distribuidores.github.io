@@ -1,46 +1,28 @@
 // Ilustración de la portada: estante de farmacia dentro de un hexágono (como el logo)
 const HEX = '230,12 424,108 424,312 230,408 36,312 36,108'
 
-// Etiqueta de frasco: banda azul y el logo de R8 (public/logo-etiqueta.png)
-const LOGO = `${import.meta.env.BASE_URL}logo-etiqueta.png`
-const RATIO = 700 / 452 // ancho / alto del logo
+// Fotos reales de los envases de R8 (public/productos/). Para cambiar una foto,
+// reemplaza el archivo o cambia el nombre aquí. h = alto en el dibujo.
+const BASE = import.meta.env.BASE_URL
+const PHOTOS = [
+  { src: 'productos/sodio-fosfato-1kg.webp', alt: 'Pote de 1 kg', x: 60, h: 190, ratio: 0.691 },
+  { src: 'productos/acido-ascorbico-500g.webp', alt: 'Pote de 500 g', x: 203, h: 156, ratio: 0.691 },
+  { src: 'productos/l-glutamina-100g.webp', alt: 'Frasco de 100 g', x: 323, h: 128, ratio: 0.608 },
+]
 
-function Label({ x, y, w, h }) {
-  const lw = w - 4
-  const lh = Math.min(lw / RATIO, h - 10)
-  const lx = x + (w - lh * RATIO) / 2
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx="3" fill="#fff" />
-      <rect x={x} y={y} width={w} height="6" rx="3" fill="#2B3F9A" />
-      <rect x={x} y={y + 3} width={w} height="3" fill="#2B3F9A" />
-      <image href={LOGO} x={lx} y={y + 7 + (h - 9 - lh) / 2} width={lh * RATIO} height={lh} preserveAspectRatio="xMidYMid meet" />
-    </g>
-  )
-}
-
-// Frasco ámbar de vidrio con tapa
-function Bottle({ x, w, h, delay }) {
-  const y = 300 - h
-  const neck = w * 0.46
+function Photo({ src, x, h, ratio, delay }) {
+  const w = h * ratio
   return (
     <g className="bt" style={{ animationDelay: `${delay}s` }} filter="url(#sh)">
-      <ellipse cx={x + w / 2} cy="301" rx={w * 0.62} ry="5" fill="#0B1240" opacity=".28" />
-      {/* tapa */}
-      <rect x={x + (w - neck) / 2} y={y - 26} width={neck} height="28" rx="4" fill="url(#cap)" />
-      <path d={`M${x + (w - neck) / 2 + 4} ${y - 20}v18M${x + (w - neck) / 2 + 9} ${y - 20}v18M${x + (w + neck) / 2 - 9} ${y - 20}v18M${x + (w + neck) / 2 - 4} ${y - 20}v18`} stroke="#fff" strokeOpacity=".16" strokeWidth="1.4" />
-      {/* cuerpo */}
-      <path d={`M${x + (w - neck) / 2 - 3} ${y + 2}h${neck + 6}q${(w - neck) / 2 + 3} 6 ${(w - neck) / 2 + 3} 22V${300 - 10}q0 10 -10 10H${x + 10}q-10 0 -10 -10V${y + 24}q0 -16 ${(w - neck) / 2 + 3} -22z`} fill="url(#amb)" transform={`translate(0 0)`} />
-      <rect x={x + 8} y={y + 22} width="6" height={h - 44} rx="3" fill="#fff" opacity=".34" />
-      <rect x={x + w - 14} y={y + 26} width="4" height={h - 52} rx="2" fill="#000" opacity=".12" />
-      <Label x={x + 8} y={y + h * 0.36} w={w - 16} h={Math.min(52, h * 0.36)} />
+      <ellipse cx={x + w / 2} cy="301" rx={w * 0.55} ry="5" fill="#0B1240" opacity=".3" />
+      <image href={`${BASE}${src}`} x={x} y={301 - h} width={w} height={h} preserveAspectRatio="xMidYMax meet" />
     </g>
   )
 }
 
 export default function HeroArt() {
   return (
-    <svg className="art" viewBox="0 0 460 420" role="img" aria-label="Frascos de farmacia, matraz y vaso graduado sobre un estante">
+    <svg className="art" viewBox="0 0 460 420" role="img" aria-label="Envases de R8 Distribuidores de 1 kg, 500 g y 100 g sobre un estante">
       <defs>
         <clipPath id="hx"><polygon points={HEX} /></clipPath>
         <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -55,6 +37,17 @@ export default function HeroArt() {
           <stop offset="0" stopColor="#E8AE49" />
           <stop offset=".45" stopColor="#C98A2B" />
           <stop offset="1" stopColor="#8F5A14" />
+        </linearGradient>
+        <linearGradient id="jar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#E9EDF5" />
+          <stop offset=".18" stopColor="#FFFFFF" />
+          <stop offset=".7" stopColor="#F4F6FA" />
+          <stop offset="1" stopColor="#C9D1E3" />
+        </linearGradient>
+        <linearGradient id="lid" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#E4E9F2" />
+          <stop offset=".25" stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#CDD4E4" />
         </linearGradient>
         <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#3A4FB8" />
@@ -94,40 +87,7 @@ export default function HeroArt() {
           <polygon points="230,330 252,342.5 252,367.5 230,380 208,367.5 208,342.5" fill="none" stroke="#C8302F" strokeWidth="2.4" />
           <text x="230" y="362" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff" fontFamily="'Bodoni Moda', Georgia, serif">R8</text>
         </g>
-        <Bottle x={58} w={66} h={118} delay={0.1} />
-        <Bottle x={134} w={82} h={160} delay={0.25} />
-
-        {/* frasco con gotero */}
-        <g transform="translate(-14 0)"><g className="bt" style={{ animationDelay: '0.4s' }} filter="url(#sh)">
-          <ellipse cx="258" cy="301" rx="34" ry="5" fill="#0B1240" opacity=".28" />
-          <path d="M246 214c0-10 4-14 4-22h16c0 8 4 12 4 22" fill="#1B2670" />
-          <ellipse cx="258" cy="186" rx="13" ry="22" fill="#141E5E" />
-          <rect x="243" y="204" width="30" height="9" rx="3" fill="url(#cap)" />
-          <path d="M243 216h30q8 6 8 20v52q0 12 -10 12h-26q-10 0 -10 -12v-52q0 -14 8 -20z" fill="url(#amb)" />
-          <rect x="248" y="232" width="5" height="52" rx="2.5" fill="#fff" opacity=".34" />
-          <Label x={244} y={246} w={28} h={26} />
-        </g></g>
-
-        {/* matraz Erlenmeyer */}
-        <g transform="translate(16.2 30) scale(.9)"><g className="bt" style={{ animationDelay: '0.55s' }} filter="url(#sh)">
-          <ellipse cx="322" cy="301" rx="46" ry="5" fill="#0B1240" opacity=".25" />
-          <path d="M310 172h24v46l40 68q6 12 -6 14h-92q-12 -2 -6 -14l40 -68z" fill="#fff" fillOpacity=".55" stroke="#2B3F9A" strokeWidth="3.5" strokeLinejoin="round" />
-          <path d="M297 252h50l27 50h-104z" fill="url(#liq)" />
-          <path d="M292 262h60" stroke="#fff" strokeOpacity=".35" strokeWidth="2" />
-          <rect x="306" y="166" width="32" height="8" rx="3" fill="#2B3F9A" />
-          <path d="M316 186v34" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" />
-          <circle cx="310" cy="278" r="4" fill="#fff" fillOpacity=".8" />
-          <circle cx="330" cy="270" r="3" fill="#fff" fillOpacity=".8" />
-          <circle cx="344" cy="284" r="2.4" fill="#fff" fillOpacity=".8" />
-        </g></g>
-
-        {/* vaso graduado */}
-        <g transform="translate(-12 0)"><g className="bt" style={{ animationDelay: '0.7s' }} filter="url(#sh)">
-          <ellipse cx="390" cy="301" rx="26" ry="4" fill="#0B1240" opacity=".25" />
-          <path d="M366 238h46v52q0 10 -9 10h-28q-9 0 -9 -10z" fill="#fff" fillOpacity=".5" stroke="#2B3F9A" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M369 262h40v28q0 7 -7 7h-26q-7 0 -7 -7z" fill="url(#liq)" />
-          <path d="M366 250h12M366 262h8M366 274h12" stroke="#2B3F9A" strokeWidth="2" strokeLinecap="round" />
-        </g></g>
+        {PHOTOS.map((p, k) => <Photo key={p.src} {...p} delay={0.1 + k * 0.15} />)}
       </g>
 
       <polygon points={HEX} fill="none" stroke="#2B3F9A" strokeWidth="8" strokeLinejoin="round" />

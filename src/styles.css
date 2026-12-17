@@ -131,6 +131,17 @@ a { color: inherit; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); font-weight: 600; text-decoration: underline; cursor: pointer; }
 @media (max-width: 560px) { .acc-h { gap: 12px; padding-right: 12px; } .acc-t strong { font-size: 1.1rem; } .acc-t small { display: none; } .acc-p { padding: 2px 10px 14px; } }
 
+/* Aviso con el pote del producto elegido */
+.ptoast { position: fixed; z-index: 60; right: 20px; bottom: 96px; width: min(360px, calc(100vw - 32px)); display: grid; grid-template-columns: 110px 1fr 24px; gap: 12px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-left: 5px solid var(--red); border-radius: 12px; padding: 10px 12px 10px 10px; box-shadow: 0 18px 40px -16px rgba(16, 26, 69, .45); animation: pt-in .35s ease-out; cursor: pointer; }
+@keyframes pt-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.ptoast-jar { width: 110px; height: auto; display: block; filter: drop-shadow(0 6px 8px rgba(16, 26, 69, .18)); }
+.ptoast-t { display: grid; gap: 3px; min-width: 0; }
+.ptoast-ok { font-size: .78rem; font-weight: 700; color: #1a8a47; }
+.ptoast-t strong { color: var(--deep); font-size: .98rem; line-height: 1.25; }
+.ptoast-t small { color: var(--mut); font-size: .78rem; }
+.ptoast-x { align-self: start; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--mut); cursor: pointer; padding: 0; }
+@media (max-width: 560px) { .ptoast { right: 16px; bottom: 132px; grid-template-columns: 80px 1fr 22px; } .ptoast-jar { width: 80px; } }
+
 /* ---------- Carrusel ---------- */
 .car { padding: 8px 0 24px; }
 .car-view { position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 24px 44px -26px rgba(16, 26, 69, .7); }

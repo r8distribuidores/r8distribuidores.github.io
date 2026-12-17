@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { items, categories } from '../inventory.js'
 import { waLink } from '../data.js'
+import ProductToast from './ProductToast.jsx'
 
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const data = items.map(([code, name, cat, tipo]) => ({ code, name, cat, tipo, key: norm(`${name} ${code} ${tipo || ''}`) }))
@@ -10,7 +11,7 @@ const byCat = Object.fromEntries(categories.map((c) => [c.name, data.filter((p) 
 function Product({ p, on, toggle, showCat }) {
   return (
     <li className={on ? 'on' : ''}>
-      <button onClick={() => toggle(p.name)} aria-pressed={on} aria-label={`${on ? 'Quitar' : 'Agregar'} ${p.name}`}>
+      <button onClick={() => toggle(p)} aria-pressed={on} aria-label={`${on ? 'Quitar' : 'Agregar'} ${p.name}`}>
         <span className="tick" aria-hidden="true">{on ? '✓' : '+'}</span>
         <span className="pn">
           {p.name}
@@ -28,7 +29,13 @@ export default function Catalog({ sel, setSel }) {
   const [open, setOpen] = useState([])
   const [text, setText] = useState('')
 
-  const toggle = (name) => setSel((s) => (s.includes(name) ? s.filter((n) => n !== name) : [...s, name]))
+  const [shown, setShown] = useState(null)
+  const toggle = (p) => {
+    const on = sel.includes(p.name)
+    setSel((s) => (on ? s.filter((n) => n !== p.name) : [...s, p.name]))
+    // Al agregar un producto (que no sea material médico) se muestra su pote
+    setShown(!on && p.cat !== 'Material médico' ? p : null)
+  }
   const flip = (c) => setOpen((o) => (o.includes(c) ? o.filter((x) => x !== c) : [...o, c]))
 
   // El carrusel pide abrir una categoría con este evento
@@ -110,6 +117,8 @@ export default function Catalog({ sel, setSel }) {
           </div>
         )}
       </div>
+
+      <ProductToast product={shown} onClose={() => setShown(null)} />
 
       {sel.length > 0 && (
         <div className="quote" role="region" aria-label="Tu cotización">
