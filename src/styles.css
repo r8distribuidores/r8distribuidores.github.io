@@ -265,3 +265,6 @@ footer { padding: 26px 0 40px; }
 .qf-send small { color: var(--mut); flex: 1 1 220px; }
 @media (max-width: 980px) { .qf { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 560px) { .qf-in { grid-template-columns: 1fr; padding: 18px; } .chosen li { flex-wrap: wrap; } .chosen input { width: 100%; } }
+
+/* Foto real del producto (material médico) */
+.ph { grid-column: 1 / -1; width: 100%; height: 170px; object-fit: contain; background: #fff; border-radius: 4px; }

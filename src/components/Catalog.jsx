@@ -7,11 +7,25 @@ const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const data = items.map(([code, name, cat, tipo]) => ({ code, name, cat, tipo, key: norm(`${name} ${code} ${tipo || ''}`) }))
 const byCat = Object.fromEntries(categories.map((c) => [c.name, data.filter((p) => p.cat === c.name)]))
 
+// Foto del producto. Se busca sola en public/productos/ con el código como nombre,
+// por ejemplo public/productos/R8-0005.jpg. Los .webp actuales son ilustraciones:
+// al poner una foto .jpg con el mismo código, se muestra la foto en su lugar.
+const EXT = ['jpg', 'png', 'webp', 'jpeg']
+function Photo({ code, name }) {
+  const [k, setK] = useState(0)
+  if (k >= EXT.length) return null
+  return (
+    <img className="ph" src={`${import.meta.env.BASE_URL}productos/${code}.${EXT[k]}`} alt={name}
+      loading="lazy" onError={() => setK(k + 1)} />
+  )
+}
+
 // Una fila de producto: al tocarla se agrega o se quita de la cotización
 function Product({ p, on, toggle, showCat }) {
   return (
     <li className={on ? 'on' : ''}>
       <button onClick={() => toggle(p)} aria-pressed={on} aria-label={`${on ? 'Quitar' : 'Agregar'} ${p.name}`}>
+        {p.cat === 'Material médico' && <Photo code={p.code} name={p.name} />}
         <span className="tick" aria-hidden="true">{on ? '✓' : '+'}</span>
         <span className="pn">
           {p.name}

@@ -727,6 +727,7 @@ export const items = [
   ["R8-0378", "Aceite De Tea Tree", "Aceites y emolientes", null],
   ["R8-0263", "Aceite Esencial de Bergamota", "Aceites y emolientes", "Aceite"],
   ["R8-0379", "Aceite Esencial De Eucalipto", "Aceites y emolientes", null],
+  ["R8-1052", "Aceite Esencial de Hierba Luisa", "Aceites y emolientes", "Aceite"],
   ["R8-0264", "Aceite Esencial TEA Tree", "Aceites y emolientes", "Aceite"],
   ["R8-0265", "Aceite Rosa Mosqueta", "Aceites y emolientes", "Aceite"],
   ["R8-0380", "Aroma Guarana", "Aceites y emolientes", null],
