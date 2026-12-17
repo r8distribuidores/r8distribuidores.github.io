@@ -1,0 +1,1 @@
+{"name": "Cotizador R8", "short_name": "Cotizador R8", "start_url": "./", "display": "standalone", "background_color": "#16205C", "theme_color": "#16205C", "icons": [{"src": "icono.png", "sizes": "512x512", "type": "image/png"}]}
