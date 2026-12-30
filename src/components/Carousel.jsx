@@ -45,7 +45,7 @@ export default function Carousel() {
                     Ver productos
                   </button>
                 </div>
-                <img src={`${import.meta.env.BASE_URL}${s.image}`} alt={s.alt} loading={k ? 'lazy' : 'eager'} />
+                <img src={`${import.meta.env.BASE_URL}${s.image}`} alt={s.alt} style={s.fit ? { objectFit: s.fit } : undefined} loading={k ? 'lazy' : 'eager'} />
               </article>
             ))}
           </div>
