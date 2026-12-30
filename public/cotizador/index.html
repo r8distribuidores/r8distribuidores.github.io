@@ -712,7 +712,7 @@
             <button class="btn" id="gc">Guardar cotización</button>
             <button class="btn red" id="pdf">Generar PDF para el cliente</button>
             <button class="btn" id="sh" hidden>Enviar el PDF</button>
-            <a class="btn gr" id="wa" target="_blank" rel="noopener" hidden>Abrir WhatsApp del cliente</a>
+            <button class="btn gr" id="wa" hidden>Enviar por WhatsApp</button>
             <button class="btn sec" id="etq">Hacer etiquetas</button>
           </div>
         </div>
@@ -1327,6 +1327,15 @@
         }
         $("etq").onclick = () => etiquetas(C);
         // ===================== PDF PARA EL CLIENTE =====================
+        // Número de cuenta limpio: sin espacios sobrantes. Si es una cuenta BCP de 14 dígitos
+        // (empieza en 191, 192, 193 o 194) se muestra con guiones: 191-71784352-1-44
+        const cuenta = (v) => {
+          const s = String(v || "").replace(/\s+/g, " ").trim();
+          const n = s.replace(/\D/g, "");
+          return /^19[1-4]\d{11}$/.test(n) && n.length === s.replace(/[\s-]/g, "").length
+            ? `${n.slice(0, 3)}-${n.slice(3, 11)}-${n.slice(11, 12)}-${n.slice(12)}`
+            : s;
+        };
         function makePdf(c, k) {
           const { jsPDF } = window.jspdf,
             d = new jsPDF({ unit: "mm", format: "a4" }),
@@ -1356,8 +1365,21 @@
             t(e[1], R, 27 + i * 5, { b: 1, a: "right" });
           });
           t(E("razon") + (E("ruc") ? "   RUC " + E("ruc") : ""), 15, 46, { b: 1, c: B, z: 11 });
-          const l2 = [E("dir"), E("tel"), E("mail"), E("web")].filter(Boolean).join("   |   ");
+          // Datos de contacto y, al final, la web resaltada con fondo azul
+          const l2 = [E("dir"), E("tel"), E("mail")].filter(Boolean).join("   |   ");
           if (l2) t(l2, 15, 51, { z: 8.5, c: G, w: 180 });
+          const web = String(E("web") || "").trim();
+          if (web) {
+            d.setFont("helvetica", "normal");
+            d.setFontSize(8.5);
+            let wx = 15 + (l2 ? d.getTextWidth(l2 + "   ") : 0);
+            d.setFont("helvetica", "bold");
+            const ww = d.getTextWidth(web) + 6;
+            if (wx + ww > R) wx = R - ww;
+            d.setFillColor(...B);
+            d.roundedRect(wx, 47.6, ww, 5, 2.5, 2.5, "F");
+            t(web, wx + 3, 51.1, { z: 8.5, b: 1, c: [255, 255, 255] });
+          }
           d.setDrawColor(...B);
           d.setLineWidth(0.8);
           d.line(15, 55, R, 55);
@@ -1443,8 +1465,8 @@
                 (c.sinigv ? ", sin IGV." : ", más IGV.") +
                 " Pueden variar según volumen.",
             ],
-            ["Cuenta S/", E("cs")],
-            ["Cuenta US$", E("cd")],
+            ["Cuenta S/", cuenta(E("cs"))],
+            ["Cuenta US$", cuenta(E("cd"))],
             ["Observaciones", c.obs],
           ].filter((e) => e[1]);
           const need = 48 + cond.reduce((s, e) => s + d.splitTextToSize(String(e[1]), 140).length * 5, 0);
@@ -1480,9 +1502,15 @@
           y += 6;
           cond.forEach((e) => {
             const ls = d.splitTextToSize(String(e[1]), 140);
-            t(e[0] + ":", 15, y, { z: 9.5, c: G });
-            t(ls, 45, y, { z: 9.5 });
-            y += ls.length * 5;
+            const esCuenta = e[0].startsWith("Cuenta");
+            if (esCuenta) {
+              // Cuentas bancarias en un recuadro celeste, en negrita y azul, para que se lean bien
+              d.setFillColor(230, 236, 250);
+              d.roundedRect(13, y - 4, R - 13, ls.length * 5 + 1.6, 1.5, 1.5, "F");
+            }
+            t(e[0] + ":", 15, y, { z: 9.5, c: esCuenta ? B : G, b: esCuenta });
+            t(ls, 45, y, esCuenta ? { z: 10.5, b: 1, c: D } : { z: 9.5 });
+            y += ls.length * 5 + (esCuenta ? 1.5 : 0);
           });
           t("Gracias por su preferencia", 105, y + 7, { a: "center", z: 9.5, c: G });
           const n = d.getNumberOfPages();
@@ -1500,6 +1528,34 @@
         };
         let ULT = null;
         $("sh").onclick = () => navigator.share({ files: [ULT], title: ULT.name }).catch(() => {});
+        // ===================== ENVIAR POR WHATSAPP =====================
+        // En el celular: abre "Compartir" con el PDF adjunto; ahí eliges WhatsApp y el cliente.
+        // En la computadora: abre el chat de WhatsApp del cliente con el mensaje escrito;
+        // WhatsApp no deja adjuntar archivos desde un enlace, así que se adjunta el PDF desde Descargas.
+        const msgWa = () => `Hola, le envío la cotización ${C.num} que nos solicitó. Quedamos atentos a su confirmación. ¡Gracias!`;
+        $("wa").onclick = async () => {
+          if (!ULT) return;
+          let ps = false;
+          try {
+            ps = !!navigator.canShare?.({ files: [ULT] }) && matchMedia("(pointer: coarse)").matches;
+          } catch (_) {}
+          if (ps) {
+            try {
+              await navigator.share({ files: [ULT], text: msgWa() });
+              return;
+            } catch (e) {
+              if (e && e.name === "AbortError") return;
+            }
+          }
+          let n = String(C.tel || "").replace(/\D/g, "");
+          if (n.length === 9) n = "51" + n;
+          window.open(`https://wa.me/${n.length >= 10 ? n : ""}?text=` + encodeURIComponent(msgWa()), "_blank", "noopener");
+          aviso(
+            "Se abrió WhatsApp" + (n.length >= 10 ? " con el chat del cliente" : ": elige al cliente") +
+              ". Toca el clip 📎 y adjunta el PDF " + ULT.name + " desde Descargas.",
+            true,
+          );
+        };
         // Guardado en la nube: con el botón, solo (a los pocos segundos de cada cambio) y antes de empezar otra
         // ===================== GUARDADO AUTOMÁTICO =====================
         // Se guarda sola 4 segundos después de cada cambio, con el botón “Guardar cotización”
@@ -1660,15 +1716,9 @@
           try {
             ps = !!navigator.canShare?.({ files: [ULT] });
           } catch (_) {}
-          $("sh").hidden = !ps;
-          let n = C.tel.replace(/\D/g, "");
-          if (n.length === 9) n = "51" + n;
-          $("wa").hidden = n.length < 10;
-          $("wa").href =
-            `https://wa.me/${n}?text=` +
-            encodeURIComponent(
-              `Hola, le envío la cotización ${C.num} que nos solicitó. Quedamos atentos a su confirmación. ¡Gracias!`,
-            );
+          // Un solo botón para enviar: “Enviar por WhatsApp”
+          $("sh").hidden = true;
+          $("wa").hidden = false;
         };
         // Botón “Empezar otra”
         const otra = () => {
