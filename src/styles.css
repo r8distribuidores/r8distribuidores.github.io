@@ -429,3 +429,7 @@ footer { padding: 26px 0 40px; }
 @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 @media (prefers-reduced-motion: reduce) { .asis-btn, .asis, .asis-msg, .asis-yo { animation: none; } }
 @media (max-width: 460px) { .asis-btn:not(.on) span { display: none; } .asis-btn:not(.on) { width: 58px; height: 58px; padding: 0; justify-content: center; } .asis-btn svg { width: 26px; height: 26px; } }
+
+/* Acceso del equipo (pie de página), discreto */
+.foot-acc { font-size: .8rem; color: var(--mut); text-decoration: none; opacity: .75; }
+.foot-acc:hover { opacity: 1; text-decoration: underline; color: var(--blue); }
