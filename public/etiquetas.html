@@ -93,6 +93,8 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;font-size:14px;mi
 .queue h3{font-size:16px;margin:0 0 8px}
 .q{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .q small{color:var(--mut)}
+.qf{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 74px;gap:6px}.qf input{min-height:38px;padding:6px 8px;font-size:15px}.qf input.falta{border-color:var(--red);background:light-dark(#fff3f3,#3a1520)}.qf label{font-size:12px;font-weight:600;color:var(--mut)}
+.imp{background:light-dark(#e6f4ea,#123524);color:light-dark(#14573a,#9fe0b8);border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:10px}
 .q button{min-height:36px;min-width:36px;border-radius:8px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .empty{color:var(--mut);font-size:14px}
 </style>
@@ -567,8 +569,12 @@ function render(){syncYM();const d=current(),s=SZ[d.size],f=find($('prod').value
   snap()}
 
 function drawQueue(){
-  $('queue').innerHTML=queue.length?queue.map((q,i)=>`<div class="q"><div><b>${esc(q.name)}</b><br><small>${esc(q.weight)}${q.marca?' · '+esc(q.marca):''} · Lote ${esc(q.lote||'—')} · ${SZ[q.size].name} · ${q.copies} ${q.copies>1?'etiquetas':'etiqueta'}</small></div><button data-e="${i}" aria-label="Editar">✎</button><button data-r="${i}" aria-label="Quitar">×</button></div>`).join('')
-    :'<p class="empty">Vacía. Con “Descargar PDF” se imprime solo la etiqueta de la vista previa.</p>'}
+  $('queue').innerHTML=(IMP?`<div class="imp">${esc(IMP)}</div>`:'')+(queue.length?queue.map((q,i)=>`<div class="q"><div><b>${esc(q.name)}</b><br><small>${esc(q.weight)} · ${SZ[q.size].name} · Man. ${esc(q.man)} · Exp. ${esc(q.exp)}</small></div><button data-e="${i}" aria-label="Editar">✎</button><button data-r="${i}" aria-label="Quitar">×</button>
+    <div class="qf"><label>Marca<input data-i="${i}" data-f="marca" value="${esc(q.marca||'')}" placeholder="opcional"></label><label>Lote<input data-i="${i}" data-f="lote" value="${esc(q.lote||'')}" class="${q.lote?'':'falta'}" placeholder="falta"></label><label>Copias<input data-i="${i}" data-f="copies" type="number" min="1" max="200" value="${q.copies}"></label></div></div>`).join('')
+    :'<p class="empty">Vacía. Con “Descargar PDF” se imprime solo la etiqueta de la vista previa.</p>')}
+$('queue').addEventListener('input',e=>{const t=e.target,q=queue[t.dataset.i];if(!q||!t.dataset.f)return
+  if(t.dataset.f==='copies')q.copies=Math.max(1,Math.min(200,parseInt(t.value)||1));else q[t.dataset.f]=t.value.trim().toUpperCase()
+  if(t.dataset.f==='lote')t.classList.toggle('falta',!q.lote);snap()})
 $('queue').addEventListener('click',e=>{const r=e.target.dataset.r,ed=e.target.dataset.e
   if(r!=null){queue.splice(+r,1);drawQueue();snap()}
   if(ed!=null){const q=queue.splice(+ed,1)[0];$('prod').value=q.raw;$('lote').value=q.lote;$('marca').value=q.marca||'';$('copies').value=q.copies;size=q.size
@@ -610,17 +616,19 @@ function buildPDF(list,paper){const {jsPDF}=window.jspdf
     labelPDF(doc,x,y,d,s);x+=W+G;rowH=Math.max(rowH,H)});return doc}
 $('pdf').addEventListener('click',async()=>{
   if(!window.jspdf){msg('El generador de PDF aún está cargando. Inténtalo en unos segundos.');return}
+  const sinLote=queue.filter(q=>!q.lote).length
+  if(sinLote){msg(`Falta el lote en ${sinLote} ${sinLote>1?'etiquetas':'etiqueta'} de la lista (marcadas en rojo).`);$('queue').querySelector('.falta')?.focus();return}
   const list=queue.length?queue:[current()]
   if(!queue.length&&!$('prod').value.trim()){msg('Escribe el producto.');$('prod').focus();return}
   const doc=buildPDF(list,$('paper').value),n=list.reduce((a,d)=>a+d.copies,0)
   const name=`etiquetas-r8-${new Date().toLocaleDateString('es-PE').replace(/\//g,'-')}.pdf`
   const blob=doc.output('blob'),okMsg=`PDF listo: ${n} ${n>1?'etiquetas':'etiqueta'}. Ábrelo e imprime al 100 % (tamaño real).`
   let dl=null;try{const r=window.claude?.use?.('downloads');dl=r?await r:null}catch(e){dl=null}
-  if(dl){try{await dl.save({filename:name,data:blob});msg(okMsg+' Todo quedó en blanco para hacer otra.');queue=[];clearForm();drawQueue();render();snap();return}catch(e){if(/cancel|abort/i.test(String(e?.name||e)))return msg('Descarga cancelada.')}}
+  if(dl){try{await dl.save({filename:name,data:blob});msg(okMsg+' Todo quedó en blanco para hacer otra.');queue=[];IMP='';clearForm();drawQueue();render();snap();return}catch(e){if(/cancel|abort/i.test(String(e?.name||e)))return msg('Descarga cancelada.')}}
   // Navegador normal (archivo abierto en Chrome/Edge): descarga directa + enlace visible de respaldo
   if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob)
   try{const a=document.createElement('a');a.href=lastUrl;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
-  queue=[];clearForm();drawQueue();render();snap()
+  queue=[];IMP='';clearForm();drawQueue();render();snap()
   const m=$('msg');m.textContent=okMsg+' Todo quedó en blanco para hacer otra. Si no se descargó solo: '
   const b=document.createElement('a');b.href=lastUrl;b.download=name;b.target='_blank';b.rel='noopener';b.textContent='toca aquí para abrir el PDF';b.style.fontWeight='700'
   m.appendChild(b)
@@ -631,8 +639,19 @@ $('pdf').addEventListener('click',async()=>{
 // ---------- estado (se conserva al actualizar la página) ----------
 const ids=['prod','qty','unit','marca','lote','man','exp','copies','paper']
 function snap(){window.claude?.hot?.snapshot?.(()=>({f:Object.fromEntries(ids.map(i=>[i,$(i).value])),size,queue}))}
+let IMP=''
+const sizeFor=g=>g<=100?'p':g<=500?'m':'g'
+function importar(){let x=null;try{x=JSON.parse(localStorage.getItem('r8-etq-import')||'null');localStorage.removeItem('r8-etq-import')}catch(e){}
+  if(!x||!Array.isArray(x.items)||!x.items.length)return
+  const man=fmtD($('man').value),exp=fmtD($('exp').value)
+  x.items.forEach(it=>{const u=String(it.u||'').toLowerCase().replace(/\.$/,'').trim(),q=Number(it.q)||0
+    const un=u==='kg'?'kg':(u==='g'||u==='gr')?'g':u==='l'?'L':u==='ml'?'mL':null
+    const f=find(String(it.c||''))||find(String(it.n||'')),name=(f?f[1]:it.n).toUpperCase()
+    const g=un?((un==='kg'||un==='L')?q*1000:q):500
+    queue.push({name,code:f?f[0]:(it.c||''),weight:un&&q?fmtW(q,un):(q+' '+(it.u||'')).trim().toUpperCase(),marca:'',lote:'',man,exp,size:sizeFor(g||500),copies:1,raw:f?f[1]:it.n})})
+  IMP=`✓ Se cargaron ${x.items.length} productos de la cotización ${x.num||''}${x.cli?' ('+x.cli+')':''}. Completa la marca y el lote de cada uno en la lista, y luego Descargar PDF.`}
 function start(st){if(st?.f)ids.forEach(i=>{if(st.f[i]!=null)$(i).value=st.f[i]});if(st?.size&&SZ[st.size])size=st.size;if(Array.isArray(st?.queue))queue=st.queue
-  drawSizes();drawQueue();render()}
+  importar();drawSizes();drawQueue();render();if(IMP){snap();setTimeout(()=>$('queue').scrollIntoView({behavior:'smooth',block:'start'}),300)}}
 ids.forEach(i=>$(i).addEventListener('input',render))
 function autoSize(){const q=Number($('qty').value)||0,u=$('unit').value,g=(u==='kg'||u==='L')?q*1000:q
   if(!g)return;const k=g<=100?'p':g<=500?'m':'g';if(k!==size){size=k;drawSizes();render()}}
