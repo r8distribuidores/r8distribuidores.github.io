@@ -396,10 +396,10 @@ footer { padding: 26px 0 40px; }
 @media (max-width: 820px) { .faq-grid { grid-template-columns: 1fr; gap: 10px; } }
 
 /* ---------- Asistente de pedido ---------- */
-.asis-btn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: inline-flex; align-items: center; gap: 10px; font: 700 1rem var(--sans); color: #fff; background: #1fa855; border: 0; border-radius: 99px; padding: 14px 22px; cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); animation: flota 3s ease-in-out infinite; }
+.asis-btn { position: fixed; right: 16px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: inline-flex; align-items: center; gap: 10px; font: 700 1rem var(--sans); color: #fff; background: #1fa855; border: 0; border-radius: 99px; padding: 14px 22px; cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); animation: flota 3s ease-in-out infinite; }
 .asis-btn svg { width: 20px; height: 20px; fill: #fff; }
 .asis-btn.on { width: 56px; height: 56px; padding: 0; justify-content: center; font-size: 1.8rem; background: var(--deep); animation: none; }
-.asis { position: fixed; right: 16px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: min(380px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(10, 18, 60, .35); animation: sube .3s ease-out; }
+.asis { position: fixed; right: 16px; bottom: calc(134px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: min(380px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(10, 18, 60, .35); animation: sube .3s ease-out; }
 .asis-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: #fff; background: linear-gradient(120deg, var(--deep), var(--blue)); }
 .asis-top strong { display: block; }
 .asis-top small { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: #d7defa; }
@@ -451,3 +451,5 @@ footer { padding: 26px 0 40px; }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (max-width: 420px) { .menu-btn { padding: 9px 12px; } .menu { left: 12px; right: 12px; width: auto; } }
 @media (max-width: 440px) { .menu-txt { display: none; } .menu-btn { padding: 10px; } .nav .btn.small { padding: 9px 14px; } }
+/* El botón del asistente va más arriba para no quedar tapado por el letrero de Netlify */
+.asis { max-height: min(560px, calc(100vh - 170px)); }
