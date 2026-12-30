@@ -948,7 +948,6 @@ export const items = [
   ["R8-0322", "Cocoamidopropil Betaína", "Excipientes", null],
   ["R8-0715", "Culminal (Mhpc 20000 S)", "Excipientes", null],
   ["R8-0323", "Decil Glucósido", "Excipientes", null],
-  ["R8-0716", "Deet", "Excipientes", null],
   ["R8-0324", "Dextrosa Anhidra", "Excipientes", null],
   ["R8-0717", "Dextrosa Anhidra (Glucosa Anhidra)", "Excipientes", null],
   ["R8-0718", "Dextrosa Monohidratada (Grado Inyectable)", "Excipientes", null],
