@@ -11,10 +11,8 @@ export default function Alerta() {
   const [nombre, setNombre] = useState('')
 
   useEffect(() => {
+    // Se muestra cada vez que alguien abre la página (se cierra con la X o "Ahora no")
     if (!alerta.activa) return
-    let visto = false
-    try { visto = sessionStorage.getItem('r8-alerta') === '1' } catch (_) {}
-    if (visto) return
     const t = setTimeout(() => setAbierta(true), 800)
     return () => clearTimeout(t)
   }, [])
@@ -28,7 +26,6 @@ export default function Alerta() {
 
   const cerrar = () => {
     setAbierta(false)
-    try { sessionStorage.setItem('r8-alerta', '1') } catch (_) {}
   }
   const marcar = (n) => setMarcados((m) => (m.includes(n) ? m.filter((x) => x !== n) : [...m, n]))
   const verCatalogo = () => {
