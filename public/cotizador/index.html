@@ -1327,14 +1327,38 @@
         }
         $("etq").onclick = () => etiquetas(C);
         // ===================== PDF PARA EL CLIENTE =====================
-        // Número de cuenta limpio: sin espacios sobrantes. Si es una cuenta BCP de 14 dígitos
-        // (empieza en 191, 192, 193 o 194) se muestra con guiones: 191-71784352-1-44
-        const cuenta = (v) => {
-          const s = String(v || "").replace(/\s+/g, " ").trim();
-          const n = s.replace(/\D/g, "");
-          return /^19[1-4]\d{11}$/.test(n) && n.length === s.replace(/[\s-]/g, "").length
-            ? `${n.slice(0, 3)}-${n.slice(3, 11)}-${n.slice(11, 12)}-${n.slice(12)}`
-            : s;
+        // ===================== MONTO EN LETRAS =====================
+        // 472.00 → "CUATROCIENTOS SETENTA Y DOS CON 00/100"
+        const enLetras = (valor) => {
+          const U = ["CERO", "UNO", "DOS", "TRES", "CUATRO", "CINCO", "SEIS", "SIETE", "OCHO", "NUEVE", "DIEZ",
+            "ONCE", "DOCE", "TRECE", "CATORCE", "QUINCE", "DIECISÉIS", "DIECISIETE", "DIECIOCHO", "DIECINUEVE",
+            "VEINTE", "VEINTIUNO", "VEINTIDÓS", "VEINTITRÉS", "VEINTICUATRO", "VEINTICINCO", "VEINTISÉIS",
+            "VEINTISIETE", "VEINTIOCHO", "VEINTINUEVE"];
+          const DEC = ["", "", "", "TREINTA", "CUARENTA", "CINCUENTA", "SESENTA", "SETENTA", "OCHENTA", "NOVENTA"];
+          const CEN = ["", "CIENTO", "DOSCIENTOS", "TRESCIENTOS", "CUATROCIENTOS", "QUINIENTOS", "SEISCIENTOS",
+            "SETECIENTOS", "OCHOCIENTOS", "NOVECIENTOS"];
+          const menorMil = (n) => {
+            if (n === 100) return "CIEN";
+            const c = Math.floor(n / 100), r = n % 100;
+            let txt = c ? CEN[c] : "";
+            if (r) {
+              const p = r < 30 ? U[r] : DEC[Math.floor(r / 10)] + (r % 10 ? " Y " + U[r % 10] : "");
+              txt += (txt ? " " : "") + p;
+            }
+            return txt;
+          };
+          const apocope = (txt) => txt.replace(/VEINTIUNO$/, "VEINTIÚN").replace(/UNO$/, "UN");
+          const entero = (n) => {
+            if (n === 0) return "CERO";
+            const mill = Math.floor(n / 1e6), miles = Math.floor((n % 1e6) / 1000), resto = n % 1000;
+            const partes = [];
+            if (mill) partes.push(mill === 1 ? "UN MILLÓN" : apocope(entero(mill)) + " MILLONES");
+            if (miles) partes.push(miles === 1 ? "MIL" : apocope(menorMil(miles)) + " MIL");
+            if (resto) partes.push(menorMil(resto));
+            return partes.join(" ");
+          };
+          const cent = Math.round((Number(valor) || 0) * 100);
+          return entero(Math.floor(cent / 100)) + " CON " + String(cent % 100).padStart(2, "0") + "/100";
         };
         function makePdf(c, k) {
           const { jsPDF } = window.jspdf,
@@ -1350,8 +1374,19 @@
               d.text(String(s), x, y, { align: o.a || "left", maxWidth: o.w });
             };
           d.setProperties({ title: c.num + " " + c.cli });
+          // ---- Diseño: hexágono suave de fondo (marca de agua) ----
+          const hexa = (cx, cy, r) => {
+            const p = [...Array(6)].map((_, i) => [cx + r * Math.cos((Math.PI / 3) * i + Math.PI / 6), cy + r * Math.sin((Math.PI / 3) * i + Math.PI / 6)]);
+            d.lines(p.slice(1).map((q, i) => [q[0] - p[i][0], q[1] - p[i][1]]), p[0][0], p[0][1], [1, 1], "S", true);
+          };
+          d.setDrawColor(232, 236, 248);
+          d.setLineWidth(1.2);
+          hexa(178, 250, 38);
+          hexa(196, 205, 18);
           if (LOGO) d.addImage(LOGO, "PNG", 15, 12, 42, 27);
-          t("COTIZACIÓN", R, 20, { z: 22, b: 1, c: B, a: "right" });
+          t("COTIZACIÓN", R, 20, { z: 22, b: 1, c: D, a: "right" });
+          d.setFillColor(201, 36, 52);
+          d.rect(R - 30, 22.5, 30, 1.2, "F");
           const v = new Date(c.fecha + "T12:00");
           v.setDate(v.getDate() + (num(c.dias) || 0));
           const vs = dm(new Date(v - v.getTimezoneOffset() * 6e4).toISOString().slice(0, 10));
@@ -1383,7 +1418,13 @@
           d.setDrawColor(...B);
           d.setLineWidth(0.8);
           d.line(15, 55, R, 55);
-          let y = 62;
+          // Recuadro celeste con los datos del cliente
+          const filasCli = [c.cli || c.ruc, c.dir || c.tel].filter(Boolean).length || 1;
+          d.setFillColor(242, 245, 252);
+          d.roundedRect(15, 58.5, R - 15, 5 + filasCli * 6.5, 2, 2, "F");
+          d.setFillColor(...B);
+          d.rect(15, 58.5, 1.4, 5 + filasCli * 6.5, "F");
+          let y = 64.5;
           const cl = [
             ["Señor(es)", c.cli, "RUC / DNI", c.ruc],
             ["Dirección", c.dir, "Teléfono", c.tel],
@@ -1391,14 +1432,14 @@
           cl.forEach((e) => {
             if (e[1] || e[3]) {
               if (e[1]) {
-                t(e[0] + ":", 15, y, { c: G });
-                const ls = d.splitTextToSize(String(e[1]), 95);
-                t(ls, 37, y, { b: 1 });
+                t(e[0] + ":", 20, y, { c: G });
+                const ls = d.splitTextToSize(String(e[1]), 92);
+                t(ls, 42, y, { b: 1 });
                 var h = ls.length;
               }
               if (e[3]) {
-                t(e[2] + ":", 158, y, { c: G, a: "right" });
-                t(e[3], R, y, { b: 1, a: "right" });
+                t(e[2] + ":", 156, y, { c: G, a: "right" });
+                t(e[3], R - 3, y, { b: 1, a: "right" });
               }
               y += 6 + ((h || 1) - 1) * 4.5;
             }
@@ -1415,8 +1456,8 @@
               "Importe " + c.mon,
             ];
           d.autoTable({
-            startY: y + 2,
-            margin: { left: 15, right: 15, bottom: 20 },
+            startY: y + 4,
+            margin: { left: 15, right: 15, top: 16, bottom: 24 },
             head: [col],
             body: c.rows.map((r, i) => {
               const l = k.L[i];
@@ -1465,12 +1506,10 @@
                 (c.sinigv ? ", sin IGV." : ", más IGV.") +
                 " Pueden variar según volumen.",
             ],
-            ["Cuenta S/", cuenta(E("cs"))],
-            ["Cuenta US$", cuenta(E("cd"))],
             ["Observaciones", c.obs],
           ].filter((e) => e[1]);
-          const need = 48 + cond.reduce((s, e) => s + d.splitTextToSize(String(e[1]), 140).length * 5, 0);
-          if (y + need > 285) {
+          const need = 62 + cond.reduce((s, e) => s + d.splitTextToSize(String(e[1]), 140).length * 5, 0);
+          if (y + need > 278) {
             d.addPage();
             y = 20;
           }
@@ -1497,28 +1536,44 @@
             t(f2(k.sol), R - 2, y + 3.2, { b: 1, z: 12.5, c: B, a: "right" });
             y += 9;
           }
-          y += 8;
-          t("CONDICIONES COMERCIALES", 15, y, { b: 1, c: B });
-          y += 6;
+          // Monto en letras, debajo del total
+          y += 5;
+          const son = "SON: " + enLetras(k.to) + " " + (c.mon === "S/" ? "SOLES" : "DÓLARES AMERICANOS");
+          const lsSon = d.splitTextToSize(son, R - 15 - 10);
+          d.setFillColor(242, 245, 252);
+          d.roundedRect(15, y - 1, R - 15, lsSon.length * 4.6 + 4.2, 2, 2, "F");
+          d.setFillColor(201, 36, 52);
+          d.rect(15, y - 1, 1.4, lsSon.length * 4.6 + 4.2, "F");
+          t(lsSon, 20, y + 3.6, { b: 1, z: 9.5, c: D });
+          y += lsSon.length * 4.6 + 12;
+          // Título de sección con barrita roja
+          d.setFillColor(201, 36, 52);
+          d.rect(15, y - 3.6, 1.4, 4.6, "F");
+          t("CONDICIONES COMERCIALES", 19, y, { b: 1, c: D });
+          y += 7;
           cond.forEach((e) => {
             const ls = d.splitTextToSize(String(e[1]), 140);
-            const esCuenta = e[0].startsWith("Cuenta");
-            if (esCuenta) {
-              // Cuentas bancarias en un recuadro celeste, en negrita y azul, para que se lean bien
-              d.setFillColor(230, 236, 250);
-              d.roundedRect(13, y - 4, R - 13, ls.length * 5 + 1.6, 1.5, 1.5, "F");
-            }
-            t(e[0] + ":", 15, y, { z: 9.5, c: esCuenta ? B : G, b: esCuenta });
-            t(ls, 45, y, esCuenta ? { z: 10.5, b: 1, c: D } : { z: 9.5 });
-            y += ls.length * 5 + (esCuenta ? 1.5 : 0);
+            t(e[0] + ":", 15, y, { z: 9.5, c: G });
+            t(ls, 45, y, { z: 9.5 });
+            y += ls.length * 5;
           });
-          t("Gracias por su preferencia", 105, y + 7, { a: "center", z: 9.5, c: G });
+          // Franja azul arriba y pie de página azul con los datos de contacto, en todas las hojas
           const n = d.getNumberOfPages();
-          if (n > 1)
-            for (let i = 1; i <= n; i++) {
-              d.setPage(i);
-              t(`Página ${i} de ${n}`, R, 290, { a: "right", z: 8, c: G });
-            }
+          const pie = [E("tel"), E("mail"), web].filter(Boolean).join("     ·     ");
+          for (let i = 1; i <= n; i++) {
+            d.setPage(i);
+            d.setFillColor(...D);
+            d.rect(0, 0, 210, 5, "F");
+            d.setFillColor(201, 36, 52);
+            d.rect(0, 5, 210, 1.2, "F");
+            d.setFillColor(...D);
+            d.rect(0, 280, 210, 17, "F");
+            d.setFillColor(201, 36, 52);
+            d.rect(0, 278.8, 210, 1.2, "F");
+            t("Gracias por su preferencia", 105, 286.5, { a: "center", b: 1, z: 10, c: [255, 255, 255] });
+            t(pie, 105, 292, { a: "center", z: 8, c: [200, 210, 240] });
+            if (n > 1) t(`Página ${i} de ${n}`, R, 292, { a: "right", z: 7.5, c: [200, 210, 240] });
+          }
           const fn = (c.num + " " + c.cli).replace(/[\\/:*?"<>|]/g, " ").trim() + ".pdf";
           d.save(fn);
           return new File([d.output("blob")], fn, { type: "application/pdf" });
