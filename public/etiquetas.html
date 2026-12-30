@@ -18,6 +18,15 @@ button,input,select{font:inherit}
 </style>
 </head>
 <body>
+<!-- Acceso solo para el equipo R8: se abre si la persona inició sesión en el cotizador -->
+<div id="gate" style="position:fixed;inset:0;z-index:99999;background:#E9EDF6;display:grid;place-items:center;padding:20px;font-family:'Segoe UI',Arial,sans-serif">
+  <div style="background:#fff;max-width:400px;width:100%;padding:32px 28px;border-radius:16px;text-align:center;box-shadow:0 20px 50px rgba(16,26,69,.15)">
+    <img src="logo.jpg" alt="R8 Distribuidores" style="height:64px;margin-bottom:14px">
+    <h2 style="margin:0 0 8px;color:#16205C;font-size:1.4rem">Solo para el equipo R8</h2>
+    <p id="gmsg" style="margin:0 0 18px;color:#4A5270">Verificando acceso…</p>
+    <a id="gbtn" href="cotizador/" hidden style="display:inline-block;background:#2B3F9A;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px">Iniciar sesión</a>
+  </div>
+</div>
 <style>
 header{background:var(--blue);color:#fff;border-bottom:5px solid var(--red)}
 .top{max-width:1240px;margin:auto;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -660,6 +669,22 @@ window.addEventListener('resize',()=>render())
 $('man').addEventListener('change',()=>{const v=$('man').value;if(v){const [Y,M]=v.split('-').map(Number);$('exp').value=`${Y+2}-${String(M).padStart(2,'0')}`;render()}})
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})
 }
+</script>
+<script src="cotizador/config.js"></script>
+<script src="cotizador/lib/firebase.js"></script>
+<script>
+// Revisa si la persona inició sesión con su usuario del equipo (el mismo del cotizador)
+(function () {
+  var g = document.getElementById('gate'), m = document.getElementById('gmsg'), b = document.getElementById('gbtn')
+  var sinAcceso = function (t) { m.textContent = t; b.hidden = false }
+  try {
+    var N = window.FB(window.CONFIG, window.EMU)
+    N.alCambiar(function (u) {
+      if (u) g.remove()
+      else sinAcceso('Inicia sesión en el cotizador con tu usuario del equipo y luego vuelve a abrir Etiquetas.')
+    })
+  } catch (e) { sinAcceso('No se pudo verificar el acceso. Abre primero el cotizador e inicia sesión.') }
+})()
 </script>
 </body>
 </html>
