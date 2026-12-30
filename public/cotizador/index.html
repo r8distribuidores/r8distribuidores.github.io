@@ -67,7 +67,8 @@ const espera={};const luego=(k,f)=>{clearTimeout(espera[k]);espera[k]=setTimeout
 const borrador=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
 const limpio=o=>JSON.parse(JSON.stringify(o));
 const E=k=>st.emp[k]??EMP[k][1];
-let PR=[];function load(){PR=[...BASE.map(b=>{const o=st.pr[b[0]];return{c:b[0],n:b[1],u:o&&o.u||b[2],p:o?o.p:b[3],m:o?o.m:(b[4]||'US$'),f:o?o.f:b[5]}}),...st.nuevos];PR.forEach(p=>p.k=' '+nz(p.n)+' '+nz(p.c));}load();
+const OCULTOS=new Set(['R8-0716']);// productos repetidos que no se muestran
+let PR=[];function load(){PR=[...BASE.filter(b=>!OCULTOS.has(b[0])).map(b=>{const o=st.pr[b[0]];return{c:b[0],n:b[1],u:o&&o.u||b[2],p:o?o.p:b[3],m:o?o.m:(b[4]||'US$'),f:o?o.f:b[5]}}),...st.nuevos];PR.forEach(p=>p.k=' '+nz(p.n)+' '+nz(p.c));}load();
 const by=c=>PR.find(p=>p.c===c);
 const find=q=>{const w=nz(q).split(' ').filter(Boolean);if(!w.length)return[];const L=PR.filter(p=>w.every(x=>p.k.includes(' '+x)));const a=nz(q);return L.sort((x,y)=>(nz(y.n).startsWith(a)-nz(x.n).startsWith(a))||((y.p>0)-(x.p>0)))};
 const srv=r=>nz(r.u)==='servicio';
