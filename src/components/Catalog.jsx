@@ -59,8 +59,17 @@ export default function Catalog({ sel, setSel }) {
       setOpen((o) => (o.includes(e.detail) ? o : [...o, e.detail]))
       requestAnimationFrame(() => document.getElementById(`cat-${slug(e.detail)}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     }
+    // La alerta de nuevo ingreso pide buscar una palabra con este evento
+    const onSearch = (e) => {
+      setText(e.detail)
+      requestAnimationFrame(() => document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    }
     window.addEventListener('r8:abrir-categoria', onOpen)
-    return () => window.removeEventListener('r8:abrir-categoria', onOpen)
+    window.addEventListener('r8:buscar', onSearch)
+    return () => {
+      window.removeEventListener('r8:abrir-categoria', onOpen)
+      window.removeEventListener('r8:buscar', onSearch)
+    }
   }, [])
 
   const found = useMemo(() => {

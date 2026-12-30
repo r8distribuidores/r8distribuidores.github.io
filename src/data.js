@@ -64,3 +64,67 @@ export const slides = [
     tone: 'deep',
   },
 ]
+
+// =====================================================
+// MISIÓN, VISIÓN Y VALORES (sección "Quiénes somos")
+// =====================================================
+export const mision =
+  'Abastecer a farmacias magistrales, laboratorios, emprendimientos cosméticos y consultorios con insumos químicos y material médico de calidad, con atención directa, precios justos y entregas puntuales.'
+
+export const vision =
+  'Ser el distribuidor de confianza en insumos para preparados magistrales y cosmética en el Perú, reconocido por la calidad de sus productos y la cercanía con cada cliente.'
+
+export const valores = [
+  { title: 'Calidad', text: 'Trabajamos con insumos de proveedores confiables.' },
+  { title: 'Honestidad', text: 'Precios claros y disponibilidad real.' },
+  { title: 'Compromiso', text: 'Cumplimos lo que acordamos con cada cliente.' },
+  { title: 'Rapidez', text: 'Respondemos y entregamos a tiempo.' },
+]
+
+// =====================================================
+// ALERTA DE NUEVO INGRESO (aviso en el centro al entrar a la página)
+// Para quitarla pon activa: false. Para cambiarla, edita los textos.
+// "productos" son los nombres que el cliente marca para cotizar.
+// "buscar" es la palabra que se busca en el catálogo al pulsar "Ver en el catálogo".
+// =====================================================
+export const alerta = {
+  activa: true,
+  etiqueta: 'Nuevo ingreso · Stock disponible',
+  titulo: 'Insumos para',
+  resaltado: 'repelentes',
+  texto: 'Formula tus repelentes en loción, spray o gel con insumos de calidad. Productos de alta demanda: separa tu stock hoy.',
+  productos: ['DEET', 'Aceite esencial de citronela'],
+  cantidades: ['1 kg', '5 kg', '10 kg', '25 kg o más'],
+  beneficios: ['Respuesta en minutos', 'Delivery a planta y consultorio', 'Factura o boleta'],
+  buscar: 'repelente',
+}
+
+// =====================================================
+// CONTADORES (números que suben solos al llegar a la sección)
+// "valor" es el número; "mas" agrega un + al final.
+// =====================================================
+export const contadores = [
+  { valor: 1050, mas: true, texto: 'productos en catálogo' },
+  { valor: 14, texto: 'categorías de insumos' },
+  { valor: 24, sufijo: ' h', texto: 'de atención por WhatsApp' },
+  { valor: 2, texto: 'líneas de WhatsApp para atenderte' },
+]
+
+// =====================================================
+// TESTIMONIOS: escribe aquí opiniones REALES de tus clientes
+// (con su permiso). Mientras la lista esté vacía, la sección no se muestra.
+// Ejemplo: { texto: 'Me atendieron rápido y el producto llegó al día.', nombre: 'María P.', lugar: 'Botica en Lima' },
+// =====================================================
+export const testimonios = []
+
+// =====================================================
+// PREGUNTAS FRECUENTES (se abren al tocarlas)
+// =====================================================
+export const preguntas = [
+  { p: '¿Cómo hago un pedido?', r: 'Marca los productos en el catálogo y pide tu cotización, o escríbenos por WhatsApp. Te respondemos con precio y disponibilidad.' },
+  { p: '¿Hacen delivery?', r: 'Sí. Enviamos por delivery a tu planta, botica o consultorio. El costo depende de la distancia.' },
+  { p: '¿Qué medios de pago aceptan?', r: 'Transferencia a nuestras cuentas BCP en soles o dólares y Yape. Te enviamos los datos al confirmar tu pedido.' },
+  { p: '¿Emiten factura o boleta?', r: 'Sí, emitimos factura o boleta según lo que necesites. Indícalo al hacer tu pedido.' },
+  { p: '¿En qué horario atienden?', r: 'Atendemos por WhatsApp las 24 horas. Escríbenos y te respondemos lo antes posible.' },
+  { p: '¿No encuentras un producto?', r: 'Escríbenos por WhatsApp con el nombre del insumo: lo consultamos con nuestros proveedores y te confirmamos.' },
+]

@@ -1,5 +1,6 @@
 import { waLink } from '../data.js'
 import HeroArt from './HeroArt.jsx'
+import ViewCounter from './ViewCounter.jsx'
 import { items } from '../inventory.js'
 
 export default function Hero() {
@@ -22,6 +23,8 @@ export default function Hero() {
             <li><strong>Respuesta rápida</strong> por WhatsApp</li>
             <li><strong>Delivery</strong> a su planta y/o consultorio</li>
           </ul>
+          {/* Contador de visitas de la página */}
+          <div className="hero-views"><ViewCounter /></div>
         </div>
         <HeroArt />
       </div>

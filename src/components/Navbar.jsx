@@ -11,6 +11,8 @@ export default function Navbar() {
           <a href="#catalogo">Catálogo</a>
           <a href="#pedir">Cómo pedir</a>
           <a href="#nosotros">Nosotros</a>
+          <a href="#quienes-somos">Misión</a>
+          <a href="#preguntas">Preguntas</a>
         </div>
         <a className="btn solid small" href="#cotizacion">Cotizar</a>
       </div>
