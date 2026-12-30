@@ -892,7 +892,7 @@
           dir: ["Dirección", ""],
           tel: ["Teléfono / WhatsApp", "+51 971 380 158"],
           mail: ["Correo", "r8distribuidores@hotmail.com"],
-          web: ["Web", "r8distribuidores.github.io"],
+          web: ["Web", "r8distribuidores.netlify.app"],
           igv: ["IGV %", "18"],
           dias: ["Validez (días)", "3"],
           pago: ["Forma de pago", "Contado"],
@@ -941,7 +941,11 @@
           } catch (e) {}
         };
         const limpio = (o) => JSON.parse(JSON.stringify(o));
-        const E = (k) => st.emp[k] ?? EMP[k][1];
+        // Si quedó guardada la web antigua (github.io), se muestra la nueva de Netlify
+        const E = (k) => {
+          const v = st.emp[k] ?? EMP[k][1];
+          return k === "web" && typeof v === "string" ? v.replace("r8distribuidores.github.io", "r8distribuidores.netlify.app") : v;
+        };
         // ===================== LISTA DE PRODUCTOS =====================
         // Para ocultar un producto repetido, agrega su código aquí (ej.: 'R8-0716')
         const OCULTOS = new Set(["R8-0716", "R8-0004"]); // productos repetidos que no se muestran
