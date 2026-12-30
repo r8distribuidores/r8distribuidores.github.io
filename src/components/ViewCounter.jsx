@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { business } from '../data.js'
 
+// Las visitas se suman en un solo contador, entres por GitHub o por Netlify
 const SITE = 'r8distribuidores.github.io'
+const PUBLICADAS = ['r8distribuidores.github.io', 'r8distribuidores.netlify.app']
 
 // Contador de visitas.
 // - Sin configurar nada: usa hits.sh (gratis, sin cuenta). Cuenta cada vez que se abre la página publicada.
@@ -10,8 +12,8 @@ const SITE = 'r8distribuidores.github.io'
 export default function ViewCounter() {
   const code = business.goatcounter
   const [count, setCount] = useState(null)
-  // Solo cuenta en la página publicada, no en las pruebas (npm run dev / Codespaces)
-  const live = typeof window !== 'undefined' && window.location.hostname === SITE
+  // Solo cuenta en las direcciones publicadas, no en las pruebas (npm run dev / Codespaces)
+  const live = typeof window !== 'undefined' && PUBLICADAS.includes(window.location.hostname)
 
   useEffect(() => {
     if (!code || !live) return
