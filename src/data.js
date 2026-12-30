@@ -57,11 +57,12 @@ export const slides = [
   {
     tag: 'Material médico',
     title: 'Material para consultorios ecográficos',
-    text: 'Guantes, gel y papel para ecografía, papel sabanilla y más.',
-    image: 'carrusel/material-medico.svg',
-    alt: 'Guantes, gel para ecografía y rollo de papel térmico',
+    text: 'Gel para ecografía, guantes, papel sabanilla, papel térmico y preservativos.',
+    image: 'carrusel/material-medico.jpg',
+    alt: 'Gel para ecografía, guantes, papel sabanilla, papel térmico Durico y preservativos',
     category: 'Material médico',
     tone: 'deep',
+    fit: 'contain', // muestra la foto completa, sin recortar
   },
 ]
 
