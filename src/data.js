@@ -91,13 +91,14 @@ export const valores = [
 export const alerta = {
   activa: true,
   etiqueta: 'Nuevo ingreso · Stock disponible',
-  titulo: 'Insumos para',
-  resaltado: 'repelentes',
-  texto: 'Formula tus repelentes en loción, spray o gel con insumos de calidad. Productos de alta demanda: separa tu stock hoy.',
-  productos: ['DEET', 'Aceite esencial de citronela'],
+  titulo: 'Nuevo ingreso:',
+  resaltado: 'Icaridina',
+  texto: 'Llegó la Icaridina (picaridina), activo repelente de insectos inodoro y de textura ligera, ideal para lociones y sprays. También tenemos DEET y citronela: separa tu stock hoy.',
+  nuevos: ['Icaridina'],
+  productos: ['Icaridina', 'DEET', 'Aceite esencial de citronela'],
   cantidades: ['1 kg', '5 kg', '10 kg', '25 kg o más'],
   beneficios: ['Respuesta en minutos', 'Delivery a planta y consultorio', 'Factura o boleta'],
-  buscar: 'repelente',
+  buscar: 'icaridina',
 }
 
 // =====================================================

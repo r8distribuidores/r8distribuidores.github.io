@@ -15,6 +15,7 @@ import Testimonios from './components/Testimonios.jsx'
 import Preguntas from './components/Preguntas.jsx'
 import Asistente from './components/Asistente.jsx'
 import Animaciones from './components/Animaciones.jsx'
+import Destacados, { Ficha } from './components/Destacados.jsx'
 
 // App junta todas las secciones en el orden en que se ven en la página
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
       <Hero />
       <Carousel />
       <Contadores />
+      <Destacados />
       <Catalog sel={sel} setSel={setSel} />
       <MisionVision />
       <WhyUs />
@@ -36,6 +38,7 @@ export default function App() {
       <QuoteForm sel={sel} setSel={setSel} />
       <Contact />
       <Footer />
+      <Ficha sel={sel} setSel={setSel} />
       <Asistente />
       <Animaciones />
     </>

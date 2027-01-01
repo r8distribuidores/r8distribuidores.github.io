@@ -453,3 +453,43 @@ footer { padding: 26px 0 40px; }
 @media (max-width: 440px) { .menu-txt { display: none; } .menu-btn { padding: 10px; } .nav .btn.small { padding: 9px 14px; } }
 /* El botón del asistente va más arriba para no quedar tapado por el letrero de Netlify */
 .asis { max-height: min(560px, calc(100vh - 170px)); }
+
+/* Productos destacados y ficha de producto */
+.dest { padding: 70px 0 30px; }
+.dest-h { text-align: center; max-width: 640px; margin: 0 auto 28px; }
+.dest-h h2 { margin: 6px 0 8px; }
+.dest-h p { color: var(--mut); }
+.dest-tabs { display: inline-flex; gap: 6px; background: #EEF1FA; padding: 5px; border-radius: 999px; margin-top: 16px; }
+.dest-tabs button { border: 0; background: none; padding: 10px 18px; border-radius: 999px; font: 600 .95rem var(--sans); color: var(--blue); cursor: pointer; }
+.dest-tabs button.on { background: var(--blue); color: #fff; }
+.dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.dest-card { border: 0; padding: 0; background: #fff; border-radius: 16px; overflow: hidden; cursor: pointer; box-shadow: 0 10px 26px rgba(16, 26, 69, .12); text-align: left; transition: transform .2s, box-shadow .2s; }
+.dest-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(16, 26, 69, .2); }
+.dest-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.dest-card span { display: block; padding: 12px 14px; font: 600 1rem var(--sans); color: #16205C; }
+.ficha-fondo { position: fixed; inset: 0; z-index: 90; background: rgba(10, 16, 50, .6); display: grid; place-items: center; padding: 16px; animation: menuIn .2s ease; }
+.ficha { position: relative; background: #fff; border-radius: 18px; max-width: 880px; width: 100%; max-height: calc(100vh - 32px); overflow: auto; display: grid; grid-template-columns: 1fr 1fr; }
+.ficha-x { position: absolute; top: 10px; right: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2); font-size: 1.5rem; cursor: pointer; }
+.ficha-img { background: #EEF1FA; padding: 14px; }
+.ficha-img > img { width: 100%; border-radius: 12px; display: block; }
+.ficha-mini { display: flex; gap: 8px; margin-top: 10px; }
+.ficha-mini button { width: 64px; height: 64px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: #fff; }
+.ficha-mini button.on { border-color: var(--blue); }
+.ficha-mini img { width: 100%; height: 100%; object-fit: cover; }
+.ficha-txt { padding: 28px 26px; }
+.ficha-txt small { color: var(--mut); font-weight: 600; }
+.ficha-txt h3 { margin: 4px 0 10px; color: #16205C; font-size: 1.6rem; }
+.ficha-txt p { color: #33395a; line-height: 1.6; }
+.ficha-txt h4 { margin: 18px 0 8px; color: #16205C; }
+.ficha-txt ul { padding-left: 20px; margin: 0 0 20px; line-height: 1.8; }
+.ficha-acc { display: flex; flex-wrap: wrap; gap: 10px; }
+.ficha-acc .btn { border: 0; cursor: pointer; font: 600 .95rem var(--sans); }
+.ficha-wa { background: #1fa855; color: #fff; text-decoration: none; }
+@media (max-width: 720px) { .ficha { grid-template-columns: 1fr; } .ficha-txt { padding: 20px; } .dest-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .dest-card span { font-size: .9rem; padding: 10px; } }
+.btn.sec { background: #EEF1FA; color: var(--blue); }
+.ficha-env { width: 100%; height: auto; max-height: 520px; display: block; background: #fff; border-radius: 12px; padding: 18px; box-sizing: border-box; }
+.envase.ph { padding: 6px 0; box-sizing: border-box; }
+.rows li { position: relative; }
+.rows li button.ver-ficha { position: absolute; top: 8px; right: 8px; width: auto; display: inline-block; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.95); color: var(--blue); font: 600 .75rem var(--sans); }
+.rows li button.ver-ficha:hover { border-color: var(--blue); }
+.rows li.on button.ver-ficha { background: #fff; color: var(--deep); }
