@@ -7,7 +7,7 @@ export const business = {
   whatsapp: '51971380158', // código de país + número, sin + ni espacios
   email: 'ventas@r8distribuidores.com',
   ruc: '10400359640',
-  direccion: 'Callao, Perú',
+  direccion: 'Comas, Lima, Perú',
   zone: 'Delivery en Lima y Callao. Envíos a todo el Perú',
   hours: 'Atención por WhatsApp las 24 horas',
   // Contador de visitas: funciona solo, sin cuenta. Opcional: si creas una cuenta gratis en
