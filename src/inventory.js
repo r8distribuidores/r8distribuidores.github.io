@@ -953,7 +953,7 @@ export const items = [
   ["R8-0325", "Dietanolamina de Coco", "Excipientes", null],
   ["R8-0719", "Dietiltoluamida (Deet)", "Excipientes", "Repelente"],
   ["R8-1053", "Aceite Esencial De Citronela", "Aceites y emolientes", "Repelente"],
-  ["R8-1054", "Icaridina (Picaridina)", "Excipientes", "Repelente"],
+  ["R8-1054", "Icaridina", "Excipientes", "Repelente"],
   ["R8-0326", "Dióxido de Silicio", "Excipientes", null],
   ["R8-0327", "Dióxido de Titanio", "Excipientes", null],
   ["R8-0328", "EDTA Disódico", "Excipientes", null],

@@ -5,7 +5,7 @@
 // =====================================================
 export const fichas = {
   'R8-1054': {
-    titulo: 'Icaridina (picaridina) · Nuevo ingreso',
+    titulo: 'Icaridina · Nuevo ingreso',
     grupo: 'repelentes',
     resumen: 'Activo repelente de insectos inodoro y de textura ligera. Se incorpora en lociones y sprays repelentes, incluidas fórmulas suaves para uso familiar.',
     aplicaciones: ['Lociones repelentes', 'Sprays corporales', 'Repelentes para niños'],
