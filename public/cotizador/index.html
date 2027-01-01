@@ -2,8 +2,8 @@
 <html lang="es">
   <head>
     <script>
-      // La página oficial ahora está en Netlify: quien entre por github.io pasa allí automáticamente
-      if (location.hostname === 'r8distribuidores.github.io') location.replace('https://r8distribuidores.netlify.app' + location.pathname + location.search + location.hash)
+      // La página oficial es r8distribuidores.com: quien entre por las direcciones antiguas pasa allí automáticamente
+      if (/^r8distribuidores\.(github\.io|netlify\.app|pages\.dev)$/.test(location.hostname) || location.hostname === 'www.r8distribuidores.com') location.replace('https://r8distribuidores.com' + location.pathname + location.search + location.hash)
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -892,7 +892,7 @@
           dir: ["Dirección", ""],
           tel: ["Teléfono / WhatsApp", "+51 971 380 158"],
           mail: ["Correo", "r8distribuidores@hotmail.com"],
-          web: ["Web", "r8distribuidores.netlify.app"],
+          web: ["Web", "r8distribuidores.com"],
           igv: ["IGV %", "18"],
           dias: ["Validez (días)", "3"],
           pago: ["Forma de pago", "Contado"],
@@ -941,10 +941,10 @@
           } catch (e) {}
         };
         const limpio = (o) => JSON.parse(JSON.stringify(o));
-        // Si quedó guardada la web antigua (github.io), se muestra la nueva de Netlify
+        // Si quedó guardada una web antigua (github.io o netlify), se muestra r8distribuidores.com
         const E = (k) => {
           const v = st.emp[k] ?? EMP[k][1];
-          return k === "web" && typeof v === "string" ? v.replace("r8distribuidores.github.io", "r8distribuidores.netlify.app") : v;
+          return k === "web" && typeof v === "string" ? v.replace(/r8distribuidores\.(github\.io|netlify\.app)/, "r8distribuidores.com") : v;
         };
         // ===================== LISTA DE PRODUCTOS =====================
         // Para ocultar un producto repetido, agrega su código aquí (ej.: 'R8-0716')
@@ -1604,7 +1604,13 @@
           }
           let n = String(C.tel || "").replace(/\D/g, "");
           if (n.length === 9) n = "51" + n;
-          window.open(`https://wa.me/${n.length >= 10 ? n : ""}?text=` + encodeURIComponent(msgWa()), "_blank", "noopener");
+          // En la computadora se abre WhatsApp Web directo (sin la página intermedia de wa.me)
+          const tx = encodeURIComponent(msgWa());
+          const url = n.length >= 10
+            ? `https://web.whatsapp.com/send?phone=${n}&text=${tx}`
+            : `https://web.whatsapp.com/send?text=${tx}`;
+          // Reutiliza la misma pestaña de WhatsApp Web si ya está abierta
+          window.open(url, "whatsapp-r8");
           aviso(
             "Se abrió WhatsApp" + (n.length >= 10 ? " con el chat del cliente" : ": elige al cliente") +
               ". Toca el clip 📎 y adjunta el PDF " + ULT.name + " desde Descargas.",
