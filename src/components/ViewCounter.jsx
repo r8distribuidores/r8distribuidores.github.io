@@ -3,7 +3,7 @@ import { business } from '../data.js'
 
 // Las visitas se suman en un solo contador, entres por GitHub o por Netlify
 const SITE = 'r8distribuidores.github.io'
-const PUBLICADAS = ['r8distribuidores.github.io', 'r8distribuidores.netlify.app']
+const PUBLICADAS = ['r8distribuidores.com', 'www.r8distribuidores.com', 'r8distribuidores.github.io', 'r8distribuidores.netlify.app', 'r8distribuidores.pages.dev']
 
 // Contador de visitas.
 // - Sin configurar nada: usa hits.sh (gratis, sin cuenta). Cuenta cada vez que se abre la página publicada.
