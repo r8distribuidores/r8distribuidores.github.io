@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { alerta, waLink } from '../data.js'
+import { abrirFicha } from './Destacados.jsx'
 
 // Aviso de nuevo ingreso en el centro de la pantalla al entrar a la página.
 // El cliente marca lo que necesita y pide su cotización por WhatsApp.
@@ -18,7 +19,7 @@ export default function Alerta() {
 
   useEffect(() => {
     if (!abierta) return
-    const onKey = (e) => e.key === 'Escape' && cerrar()
+    const onKey = (e) => e.key === 'Escape' && !document.querySelector('.ficha-fondo') && cerrar()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [abierta])
@@ -26,7 +27,12 @@ export default function Alerta() {
   const cerrar = () => {
     setAbierta(false)
   }
-  const marcar = (n) => setMarcados((m) => (m.includes(n) ? m.filter((x) => x !== n) : [...m, n]))
+  const marcar = (n) => {
+    const yaEsta = marcados.includes(n)
+    setMarcados((m) => (m.includes(n) ? m.filter((x) => x !== n) : [...m, n]))
+    // Al marcar un producto se muestra su ficha con la especificación
+    if (!yaEsta && alerta.codigos?.[n]) abrirFicha(alerta.codigos[n])
+  }
   const verCatalogo = () => {
     cerrar()
     window.dispatchEvent(new CustomEvent('r8:buscar', { detail: alerta.buscar }))
