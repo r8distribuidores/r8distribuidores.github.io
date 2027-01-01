@@ -5,8 +5,10 @@
 export const business = {
   name: 'R8 Distribuidores',
   whatsapp: '51971380158', // código de país + número, sin + ni espacios
-  email: 'r8distribuidores@hotmail.com',
-  zone: 'Delivery. El costo depende de la distancia',
+  email: 'ventas@r8distribuidores.com',
+  ruc: '10400359640',
+  direccion: 'Callao, Perú',
+  zone: 'Delivery en Lima y Callao. Envíos a todo el Perú',
   hours: 'Atención por WhatsApp las 24 horas',
   // Contador de visitas: funciona solo, sin cuenta. Opcional: si creas una cuenta gratis en
   // goatcounter.com, pon aquí tu código para ver además estadísticas (países, celular, etc.).
@@ -22,8 +24,8 @@ export const waLink = (text) =>
 export const reasons = [
   { title: 'Trato directo', text: 'Hablas con quien te atiende, sin intermediarios.' },
   { title: 'Respuesta rápida', text: 'Cotizamos y confirmamos disponibilidad por WhatsApp.' },
-  { title: 'Entrega coordinada', text: 'Enviamos por delivery; el costo depende de la distancia.' },
- 
+  { title: 'Entrega coordinada', text: 'Delivery en Lima y Callao y envíos a todo el Perú.' },
+  { title: 'Calidad verificable', text: 'Cada producto con lote y fecha de vencimiento. Certificado de análisis (COA) a pedido.' },
 ]
 
 export const steps = [
@@ -99,7 +101,7 @@ export const alerta = {
   // Código de cada producto: al marcarlo se abre su ficha con la especificación
   codigos: { Icaridina: 'R8-1054', DEET: 'R8-0719', 'Aceite esencial de citronela': 'R8-1053' },
   cantidades: ['1 kg', '5 kg', '10 kg', '25 kg o más'],
-  beneficios: ['Respuesta en minutos', 'Delivery a planta y consultorio', 'Factura o boleta'],
+  beneficios: ['Respuesta en minutos', 'Envíos a todo el Perú', 'Factura o boleta'],
   buscar: 'icaridina',
 }
 
