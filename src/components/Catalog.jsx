@@ -2,6 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { items, categories } from '../inventory.js'
 import { waLink } from '../data.js'
 import ProductToast from './ProductToast.jsx'
+import { fichas } from '../fichas.js'
+import { abrirFicha } from './Destacados.jsx'
+import Envase from './Envase.jsx'
 
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const data = items.map(([code, name, cat, tipo]) => ({ code, name, cat, tipo, key: norm(`${name} ${code} ${tipo || ''}`) }))
@@ -25,7 +28,7 @@ function Product({ p, on, toggle, showCat }) {
   return (
     <li className={on ? 'on' : ''}>
       <button onClick={() => toggle(p)} aria-pressed={on} aria-label={`${on ? 'Quitar' : 'Agregar'} ${p.name}`}>
-        {p.cat === 'Material médico' && <Photo code={p.code} name={p.name} />}
+        {p.cat === 'Material médico' ? <Photo code={p.code} name={p.name} /> : <Envase code={p.code} name={p.name} className="ph" />}
         <span className="tick" aria-hidden="true">{on ? '✓' : '+'}</span>
         <span className="pn">
           {p.name}
@@ -33,6 +36,7 @@ function Product({ p, on, toggle, showCat }) {
         </span>
         {p.tipo && <span className="pt">{p.tipo}</span>}
       </button>
+      <button className="ver-ficha" onClick={() => abrirFicha(p.code)} aria-label={`Ver ficha de ${p.name}`}>Ver ficha</button>
     </li>
   )
 }

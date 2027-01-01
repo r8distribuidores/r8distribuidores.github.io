@@ -6,7 +6,7 @@ import { alerta, waLink } from '../data.js'
 // Todo se edita en data.js → alerta. Sale una vez por visita.
 export default function Alerta() {
   const [abierta, setAbierta] = useState(false)
-  const [marcados, setMarcados] = useState(alerta.productos)
+  const [marcados, setMarcados] = useState(alerta.nuevos || alerta.productos)
   const [cantidad, setCantidad] = useState(alerta.cantidades[0])
   const [nombre, setNombre] = useState('')
 
@@ -54,7 +54,7 @@ export default function Alerta() {
           <strong className="aviso-alerta">¡Alerta!</strong>
           <span className="aviso-sub">Nuevo ingreso</span>
           <ul className="aviso-nombres">
-            {alerta.productos.map((p) => <li key={p}>{p}</li>)}
+            {(alerta.nuevos || alerta.productos).map((p) => <li key={p}>{p}</li>)}
           </ul>
           <ul className="aviso-ben">
             {alerta.beneficios.map((b) => <li key={b}>{b}</li>)}
