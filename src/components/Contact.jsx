@@ -13,6 +13,7 @@ export default function Contact() {
           <div><dt>Atención</dt><dd>{business.hours}</dd></div>
           <div><dt>Entregas</dt><dd>{business.zone}</dd></div>
           <div><dt>Correo</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd></div>
+          <div><dt>Empresa</dt><dd>{business.name} · RUC {business.ruc} · {business.direccion}</dd></div>
         </dl>
       </div>
     </section>

@@ -21,7 +21,8 @@ export default function Hero() {
           <ul className="hero-perks">
             <li><strong>{items.length}+</strong> productos disponibles</li>
             <li><strong>Respuesta rápida</strong> por WhatsApp</li>
-            <li><strong>Delivery</strong> a su planta y/o consultorio</li>
+            <li><strong>Envíos</strong> a todo el Perú</li>
+            <li><strong>Lote, vencimiento</strong> y certificado de análisis</li>
           </ul>
           {/* Contador de visitas de la página */}
           <div className="hero-views"><ViewCounter /></div>

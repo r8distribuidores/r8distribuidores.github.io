@@ -7,13 +7,18 @@ import { abrirFicha } from './Destacados.jsx'
 // Todo se edita en data.js → alerta. Sale una vez por visita.
 export default function Alerta() {
   const [abierta, setAbierta] = useState(false)
+  // Aviso pequeño abajo a la izquierda; la ventana completa se abre solo si el cliente lo toca
+  const [mini, setMini] = useState(false)
   const [marcados, setMarcados] = useState(alerta.nuevos || alerta.productos)
   const [nombre, setNombre] = useState('')
 
   useEffect(() => {
     // Se muestra cada vez que alguien abre la página (se cierra con la X o "Ahora no")
     if (!alerta.activa) return
-    const t = setTimeout(() => setAbierta(true), 800)
+    let visto = false
+    try { visto = sessionStorage.getItem('r8-aviso-cerrado') === '1' } catch (_) {}
+    if (visto) return
+    const t = setTimeout(() => setMini(true), 1200)
     return () => clearTimeout(t)
   }, [])
 
@@ -26,6 +31,15 @@ export default function Alerta() {
 
   const cerrar = () => {
     setAbierta(false)
+  }
+  const abrir = () => {
+    setAbierta(true)
+    setMini(false)
+  }
+  const quitarMini = (e) => {
+    e.stopPropagation()
+    setMini(false)
+    try { sessionStorage.setItem('r8-aviso-cerrado', '1') } catch (_) {}
   }
   const marcar = (n) => {
     const yaEsta = marcados.includes(n)
@@ -43,7 +57,19 @@ export default function Alerta() {
     `Hola R8 Distribuidores${nombre.trim() ? `, soy ${nombre.trim()}` : ''}. ` +
     `Quiero cotizar insumos para repelentes: ${(marcados.length ? marcados : alerta.productos).join(' y ')}.`
 
-  if (!abierta) return null
+  if (!abierta) {
+    if (!mini) return null
+    return (
+      <div className="aviso-mini" role="button" tabIndex={0} onClick={abrir} onKeyDown={(e) => e.key === 'Enter' && abrir()} aria-label={`Nuevo ingreso: ${alerta.resaltado}. Ver detalles`}>
+        <span className="aviso-mini-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1l-2-2Z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
+        </span>
+        <span className="aviso-mini-txt"><small>Nuevo ingreso</small><strong>{alerta.resaltado}</strong></span>
+        <span className="aviso-mini-ver">Ver</span>
+        <button type="button" className="aviso-mini-x" onClick={quitarMini} aria-label="Cerrar aviso">×</button>
+      </div>
+    )
+  }
 
   return (
     <div className="aviso-fondo" onClick={cerrar}>
