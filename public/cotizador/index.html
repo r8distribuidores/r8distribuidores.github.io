@@ -891,7 +891,7 @@
           ruc: ["RUC", "10400359640"],
           dir: ["Dirección", ""],
           tel: ["Teléfono / WhatsApp", "+51 971 380 158"],
-          mail: ["Correo", "r8distribuidores@hotmail.com"],
+          mail: ["Correo", "ventas@r8distribuidores.com"],
           web: ["Web", "r8distribuidores.com"],
           igv: ["IGV %", "18"],
           dias: ["Validez (días)", "3"],
@@ -944,7 +944,11 @@
         // Si quedó guardada una web antigua (github.io o netlify), se muestra r8distribuidores.com
         const E = (k) => {
           const v = st.emp[k] ?? EMP[k][1];
-          return k === "web" && typeof v === "string" ? v.replace(/r8distribuidores\.(github\.io|netlify\.app)/, "r8distribuidores.com") : v;
+          if (typeof v !== "string") return v;
+          if (k === "web") return v.replace(/r8distribuidores\.(github\.io|netlify\.app)/, "r8distribuidores.com");
+          // El correo de la empresa ahora es ventas@r8distribuidores.com (llega al mismo Hotmail)
+          if (k === "mail") return v.replace("r8distribuidores@hotmail.com", "ventas@r8distribuidores.com");
+          return v;
         };
         // ===================== LISTA DE PRODUCTOS =====================
         // Para ocultar un producto repetido, agrega su código aquí (ej.: 'R8-0716')
