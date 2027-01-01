@@ -96,6 +96,8 @@ export const alerta = {
   texto: 'Llegó la Icaridina (picaridina), activo repelente de insectos inodoro y de textura ligera, ideal para lociones y sprays. También tenemos DEET y citronela: separa tu stock hoy.',
   nuevos: ['Icaridina'],
   productos: ['Icaridina', 'DEET', 'Aceite esencial de citronela'],
+  // Código de cada producto: al marcarlo se abre su ficha con la especificación
+  codigos: { Icaridina: 'R8-1054', DEET: 'R8-0719', 'Aceite esencial de citronela': 'R8-1053' },
   cantidades: ['1 kg', '5 kg', '10 kg', '25 kg o más'],
   beneficios: ['Respuesta en minutos', 'Delivery a planta y consultorio', 'Factura o boleta'],
   buscar: 'icaridina',
