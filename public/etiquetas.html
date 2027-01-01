@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
     <script>
-      // La página oficial ahora está en Netlify: quien entre por github.io pasa allí automáticamente
-      if (location.hostname === 'r8distribuidores.github.io') location.replace('https://r8distribuidores.netlify.app' + location.pathname + location.search + location.hash)
+      // La página oficial es r8distribuidores.com: quien entre por las direcciones antiguas pasa allí automáticamente
+      if (/^r8distribuidores\.(github\.io|netlify\.app|pages\.dev)$/.test(location.hostname) || location.hostname === 'www.r8distribuidores.com') location.replace('https://r8distribuidores.com' + location.pathname + location.search + location.hash)
     </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
