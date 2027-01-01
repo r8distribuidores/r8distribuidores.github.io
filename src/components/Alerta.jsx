@@ -7,7 +7,6 @@ import { alerta, waLink } from '../data.js'
 export default function Alerta() {
   const [abierta, setAbierta] = useState(false)
   const [marcados, setMarcados] = useState(alerta.nuevos || alerta.productos)
-  const [cantidad, setCantidad] = useState(alerta.cantidades[0])
   const [nombre, setNombre] = useState('')
 
   useEffect(() => {
@@ -36,8 +35,7 @@ export default function Alerta() {
   // Mensaje de WhatsApp con lo que el cliente eligió
   const mensaje =
     `Hola R8 Distribuidores${nombre.trim() ? `, soy ${nombre.trim()}` : ''}. ` +
-    `Quiero cotizar insumos para repelentes: ${(marcados.length ? marcados : alerta.productos).join(' y ')}. ` +
-    `Cantidad aproximada: ${cantidad}.`
+    `Quiero cotizar insumos para repelentes: ${(marcados.length ? marcados : alerta.productos).join(' y ')}.`
 
   if (!abierta) return null
 
@@ -80,15 +78,8 @@ export default function Alerta() {
             })}
           </div>
 
-          <p className="aviso-paso">2. Cantidad aproximada</p>
-          <div className="aviso-cant">
-            {alerta.cantidades.map((c) => (
-              <button key={c} type="button" className={c === cantidad ? 'on' : ''} onClick={() => setCantidad(c)} aria-pressed={c === cantidad}>{c}</button>
-            ))}
-          </div>
-
           <label className="aviso-nom">
-            <span>3. Tu nombre o empresa <small>(opcional)</small></span>
+            <span>2. Tu nombre o empresa <small>(opcional)</small></span>
             <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej.: Farmacia San José" />
           </label>
 
