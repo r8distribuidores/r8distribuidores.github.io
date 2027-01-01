@@ -2206,6 +2206,11 @@
         });
         // ===================== INICIO DE SESIÓN Y CONEXIÓN CON LA NUBE =====================
         N.alCambiar(async (u) => {
+          // Si vino desde Etiquetas para iniciar sesión, al entrar vuelve allí
+          if (u && new URLSearchParams(location.search).get("volver") === "etiquetas") {
+            location.replace("../etiquetas.html");
+            return;
+          }
           parar();
           if (!u) {
             YO = "";
