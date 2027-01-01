@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cotizador/
+Disallow: /etiquetas
+
+Sitemap: https://r8distribuidores.com/sitemap.xml
